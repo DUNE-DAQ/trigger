@@ -15,7 +15,7 @@ import conffwk
 import daqdataformats
 import detchannelmaps
 import detdataformats
-import rawdatafilelibs
+import daqdatafilelibs
 import trgdataformats
 from daqconf.consolidate import copy_configuration
 
@@ -165,7 +165,7 @@ def extract_rous_and_planes(files: list[str], channel_map: 'detchannelmaps._daq_
 
     for tpstream_file in files:
         logging.debug("Processing file: %s", tpstream_file)
-        loaded_file = rawdatafilelibs.open(tpstream_file)
+        loaded_file = daqdatafilelibs.open(tpstream_file)
         # check is tpstream
         if not loaded_file.is_timeslice_type():
             logging.critical("File %s is not a TP Stream file!", tpstream_file)

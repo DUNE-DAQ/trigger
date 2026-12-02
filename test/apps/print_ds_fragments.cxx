@@ -7,8 +7,8 @@
  */
 #include "CLI/CLI.hpp"
 
-#include "rawdatafilelibs/BackendFactory.hpp"
-#include "rawdatafilelibs/RawDataFileReader.hpp"
+#include "daqdatafilelibs/BackendFactory.hpp"
+#include "daqdatafilelibs/RawDataFileReader.hpp"
 #include "trgdataformats/TriggerObjectOverlay.hpp"
 #include "trgdataformats/TriggerPrimitive.hpp"
 
@@ -132,13 +132,13 @@ main(int argc, char** argv)
 
   CLI11_PARSE(app, argc, argv);
 
-  auto input_file = dunedaq::rawdatafilelibs::open_raw_data_file(in_filename);
-  if (input_file->get_record_type() != dunedaq::rawdatafilelibs::RecordType::kTriggerRecord) {
+  auto input_file = dunedaq::daqdatafilelibs::open_raw_data_file(in_filename);
+  if (input_file->get_record_type() != dunedaq::daqdatafilelibs::RecordType::kTriggerRecord) {
     std::cout << "Not a TriggerRecord file." << std::endl;
     return 1;
   }
 
-  dunedaq::daqdataformats::SourceIDSelector trigger_fragments;
+  dunedaq::daqdatafilelibs::SourceIDSelector trigger_fragments;
   trigger_fragments.subsystem = dunedaq::daqdataformats::SourceID::Subsystem::kTrigger;
   for (auto const& record_id : input_file->get_record_ids()) {
     std::cout << "-----------------------------------------------------------------------------------" << std::endl;

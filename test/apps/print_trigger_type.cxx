@@ -8,8 +8,8 @@
  */
 #include "CLI/CLI.hpp"
 
-#include "rawdatafilelibs/BackendFactory.hpp"
-#include "rawdatafilelibs/RawDataFileReader.hpp"
+#include "daqdatafilelibs/BackendFactory.hpp"
+#include "daqdatafilelibs/RawDataFileReader.hpp"
 #include "trgdataformats/TriggerPrimitive.hpp"
 
 #include <daqdataformats/Fragment.hpp>
@@ -28,7 +28,7 @@ main(int argc, char** argv)
 
   CLI11_PARSE(app, argc, argv);
 
-  auto input_file = dunedaq::rawdatafilelibs::open_raw_data_file(filename);
+  auto input_file = dunedaq::daqdatafilelibs::open_raw_data_file(filename);
 
   for (auto const& record_id : input_file->get_record_ids()) {
     auto trigger_number = record_id.number;

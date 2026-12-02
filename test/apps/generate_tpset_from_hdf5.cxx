@@ -16,8 +16,8 @@
 #include "daqdataformats/SourceID.hpp"
 #include "daqdataformats/TriggerRecordHeader.hpp"
 #include "daqdataformats/Types.hpp"
-#include "rawdatafilelibs/BackendFactory.hpp"
-#include "rawdatafilelibs/RawDataFileReader.hpp"
+#include "daqdatafilelibs/BackendFactory.hpp"
+#include "daqdatafilelibs/RawDataFileReader.hpp"
 
 #include <iostream>
 #include <memory>
@@ -46,16 +46,16 @@ main(int argc, char** argv)
   uint32_t total_tps = 0;
 
   // Prepare input file
-  auto input_file = dunedaq::rawdatafilelibs::open_raw_data_file(filename);
+  auto input_file = dunedaq::daqdatafilelibs::open_raw_data_file(filename);
 
   // Check that the file is a TimeSlice type
-  if (input_file->get_record_type() != dunedaq::rawdatafilelibs::RecordType::kTimeSlice) {
+  if (input_file->get_record_type() != dunedaq::daqdatafilelibs::RecordType::kTimeSlice) {
     std::cout << "Not a timeslice type.\n";
     return 1;
   }
 
   // Every Trigger-subsystem fragment, one TimeSlice after another
-  dunedaq::daqdataformats::SourceIDSelector trigger_fragments;
+  dunedaq::daqdatafilelibs::SourceIDSelector trigger_fragments;
   trigger_fragments.subsystem = dunedaq::daqdataformats::SourceID::Subsystem::kTrigger;
   std::vector<std::pair<dunedaq::daqdataformats::RecordID, dunedaq::daqdataformats::SourceID>> fragment_keys;
   for (auto const& record_id : input_file->get_record_ids()) {

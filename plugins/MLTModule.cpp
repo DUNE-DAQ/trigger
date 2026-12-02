@@ -87,9 +87,14 @@ MLTModule::do_configure(const CommandData_t& /*obj*/)
     // e.g. one GeoID configured for two SourceIDs
     throw MLTConfigurationProblem(ERS_HERE, get_name(), excpt.what());
   }
-  for (auto const& [sourceid, geoids] : geoidmap.get_entries()) {
+  for (size_t i = 0; i < geoidmap.get_num_entries(); ++i) {
+    auto const& entry = geoidmap.at(i);
+    auto const sourceid = entry.source_id;
+    if (i > 0 && geoidmap.at(i - 1).source_id == sourceid) {
+      continue; // entries are grouped by SourceID; this one was handled with the first of its group
+    }
     TLOG() << "SourceID: " << sourceid;
-    for (auto const& geoid : geoids) {
+    for (auto const& geoid : geoidmap.get_geo_ids(sourceid)) {
       SubdetectorID detid = geoid.subdetector();
       if (m_srcid_detid_map.contains(sourceid) && !(m_srcid_detid_map[sourceid] == detid)) {
         throw MLTConfigurationProblem(

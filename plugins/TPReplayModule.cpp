@@ -14,8 +14,8 @@
 #include "daqdataformats/RecordID.hpp"
 #include "iomanager/IOManager.hpp"
 #include "logging/Logging.hpp"
-#include "rawdatafilelibs/BackendFactory.hpp"
-#include "rawdatafilelibs/RawDataFileReader.hpp"
+#include "daqdatafilelibs/BackendFactory.hpp"
+#include "daqdatafilelibs/RawDataFileReader.hpp"
 #include "rcif/cmd/Nljs.hpp"
 
 #include <algorithm>
@@ -287,9 +287,9 @@ TPReplayModule::read_tps(std::map<int, std::string> m_tpstream_files)
     std::string filename = a_file.second;
 
     // Check file exists
-    std::unique_ptr<rawdatafilelibs::RawDataFileReader> input_file;
+    std::unique_ptr<daqdatafilelibs::RawDataFileReader> input_file;
     try {
-      input_file = rawdatafilelibs::open_raw_data_file(filename);
+      input_file = daqdatafilelibs::open_raw_data_file(filename);
     } catch (const ers::Issue& e) {
       // e.g. FileOpenFailed, or BackendNotAvailable for an unknown extension
       ers::error(dunedaq::trigger::ReplayFileProblem(ERS_HERE, get_name(), filename));
@@ -297,7 +297,7 @@ TPReplayModule::read_tps(std::map<int, std::string> m_tpstream_files)
     }
 
     // Check that the file is a TimeSlice type
-    if (input_file->get_record_type() != rawdatafilelibs::RecordType::kTimeSlice) {
+    if (input_file->get_record_type() != daqdatafilelibs::RecordType::kTimeSlice) {
       ers::error(dunedaq::trigger::BadTPInputFile(ERS_HERE, get_name(), filename));
       return {};
     }
