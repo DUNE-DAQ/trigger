@@ -89,20 +89,15 @@ MLTModule::do_configure(const CommandData_t& /*obj*/)
   }
   for (size_t i = 0; i < geoidmap.get_num_entries(); ++i) {
     auto const& entry = geoidmap.at(i);
-    auto const sourceid = entry.source_id;
-    if (i > 0 && geoidmap.at(i - 1).source_id == sourceid) {
-      continue; // entries are grouped by SourceID; this one was handled with the first of its group
+    SubdetectorID detid = entry.geo_id.subdetector();
+    if (m_srcid_detid_map.contains(entry.source_id) && !(m_srcid_detid_map[entry.source_id] == detid)) {
+      throw MLTConfigurationProblem(
+        ERS_HERE, get_name(), "Multiple subdetector types for one SourceID not supported in trigger system!");
     }
-    TLOG() << "SourceID: " << sourceid;
-    for (auto const& geoid : geoidmap.get_geo_ids(sourceid)) {
-      SubdetectorID detid = geoid.subdetector();
-      if (m_srcid_detid_map.contains(sourceid) && !(m_srcid_detid_map[sourceid] == detid)) {
-        throw MLTConfigurationProblem(
-          ERS_HERE, get_name(), "Multiple subdetector types for one SourceID not supported in trigger system!");
-      }
-      m_srcid_detid_map[sourceid] = detid;
-    }
-    TLOG() << " * Subdetector type: " << m_srcid_detid_map[sourceid];
+    m_srcid_detid_map[entry.source_id] = detid;
+  }
+  for (auto const& [sourceid, detid] : m_srcid_detid_map) {
+    TLOG() << "SourceID: " << sourceid << " * Subdetector type: " << detid;
   }
 
   for (auto subdet_readout_window : m_mtrg->get_configuration()->get_subdetector_readout_map()) {
